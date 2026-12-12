@@ -23,9 +23,7 @@ as_pseudo_glycome(
 
 - exp:
 
-  A glycoproteomics
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  or a
+  A
   [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycoproteomicSE.md).
 
 - aggr_method:
@@ -39,22 +37,11 @@ as_pseudo_glycome(
   A named list specifying one glycosite for a
   [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycoproteomicSE.md),
   with scalar `protein` and `protein_site` values. Defaults to `NULL`,
-  which includes all glycosites. Site-specific filtering is not
-  supported for legacy
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  objects.
+  which includes all glycosites.
 
 ## Value
 
-If `exp` is an
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md),
-a glycomics-type
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-with aggregated expression values.
-
-If `exp` is a
-[`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycoproteomicSE.md),
-a
+A
 [`GlycomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycomicSE.md)
 with aggregated expression values.
 
@@ -65,8 +52,8 @@ The variable metadata will contain only `glycan_composition` and
 
 **Aggregation behavior:**
 
-- If `glycan_structure` column exists in `var_info`, aggregation is done
-  by glycan structure (more specific)
+- If `glycan_structure` column exists in `rowData(exp)`, aggregation is
+  done by glycan structure (more specific)
 
 - Otherwise, aggregation is done by `glycan_composition`
 

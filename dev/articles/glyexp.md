@@ -16,6 +16,10 @@ organized and interconnected. `glyexp` provides two subclasses of
 `SummarizedExperiment`: `GlycomicSE` for glycomics data, and
 `GlycoproteomicSE` for glycoproteomics data.
 
+For the migration timeline and instructions for opening older files, see
+[History of
+glyexp](https://glycoverse.github.io/glyexp/dev/articles/history-of-glyexp.md).
+
 ## For those familiar with SummarizedExperiment
 
 `GlycomicSE` and `GlycoproteomicSE` are both subclasses of
@@ -143,7 +147,7 @@ Row names in
 [`rowData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
 and
 [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
-match the row and column names in the assay, repectively.
+match the row and column names in the assay, respectively.
 
 ``` r
 
@@ -179,7 +183,7 @@ For every dplyr function, glyexp provides two specialized versions:
 - **`_col()`** functions: work on your sample metadata
 - **`_row()`** functions: work on your variable annotations
 
-Here’s an example of filtering for group “A” samples:
+Select samples in group “H”.
 
 ``` r
 
@@ -219,14 +223,17 @@ This is
 it filters the sample information and automatically updates the
 expression matrix to match.
 
-Variable filtering works the same way:
+Use
+[`filter_row()`](https://glycoverse.github.io/glyexp/dev/reference/filter_col.md)
+to select variables by their row annotations.
 
 ``` r
 
-exp |> filter_col(group == "H")
+first_protein <- rowData(exp)$protein[1]
+exp |> filter_row(protein == first_protein)
 #> 
 #> ── GlycoproteomicSE ────────────────────────────────────────────────────────────
-#> ℹ Abundance assay: 3 samples, 4262 variables
+#> ℹ Abundance assay: 12 samples, 4 variables
 #> ℹ Glycan type: N
 #> ℹ Row data fields: peptide <chr>, peptide_site <int>, protein <chr>, protein_site <int>, gene <chr>, glycan_composition <comp>, glycan_structure <struct>
 #> ℹ Column data fields: group <fct>

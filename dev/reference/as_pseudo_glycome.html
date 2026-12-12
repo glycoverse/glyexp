@@ -33,6 +33,7 @@ by glycans to simulate glycome data when real glycome is unavailable."><meta pro
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/create-exp.html">Creating Experiments</a></li>
     <li><a class="dropdown-item" href="../articles/dplyr-style-functions.html">dplyr-Style Functions</a></li>
+    <li><a class="dropdown-item" href="../articles/history-of-glyexp.html">History of glyexp</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -74,7 +75,7 @@ by glycans to simulate glycome data when real glycome is unavailable.</p>
 
 
 <dl><dt id="arg-exp">exp<a class="anchor" aria-label="anchor" href="#arg-exp"></a></dt>
-<dd><p>A glycoproteomics <code><a href="experiment.html">experiment()</a></code> or a <code><a href="GlycoproteomicSE.html">GlycoproteomicSE()</a></code>.</p></dd>
+<dd><p>A <code><a href="GlycoproteomicSE.html">GlycoproteomicSE()</a></code>.</p></dd>
 
 
 <dt id="arg-aggr-method">aggr_method<a class="anchor" aria-label="anchor" href="#arg-aggr-method"></a></dt>
@@ -86,22 +87,18 @@ ionization efficiencies, so none of these methods are technically rigorous.</p><
 <dt id="arg-glycosite">glycosite<a class="anchor" aria-label="anchor" href="#arg-glycosite"></a></dt>
 <dd><p>A named list specifying one glycosite for a
 <code><a href="GlycoproteomicSE.html">GlycoproteomicSE()</a></code>, with scalar <code>protein</code> and <code>protein_site</code> values.
-Defaults to <code>NULL</code>, which includes all glycosites. Site-specific filtering
-is not supported for legacy <code><a href="experiment.html">experiment()</a></code> objects.</p></dd>
+Defaults to <code>NULL</code>, which includes all glycosites.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>If <code>exp</code> is an <code><a href="experiment.html">experiment()</a></code>, a glycomics-type <code><a href="experiment.html">experiment()</a></code> with
-aggregated expression values.</p>
-<p>If <code>exp</code> is a <code><a href="GlycoproteomicSE.html">GlycoproteomicSE()</a></code>, a <code><a href="GlycomicSE.html">GlycomicSE()</a></code> with aggregated
-expression values.</p>
+    <p>A <code><a href="GlycomicSE.html">GlycomicSE()</a></code> with aggregated expression values.</p>
 <p>The variable metadata will contain only <code>glycan_composition</code> and
 <code>glycan_structure</code> (if present in input) columns.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Aggregation behavior:</strong></p><ul><li><p>If <code>glycan_structure</code> column exists in <code>var_info</code>, aggregation is done
+    <p><strong>Aggregation behavior:</strong></p><ul><li><p>If <code>glycan_structure</code> column exists in <code>rowData(exp)</code>, aggregation is done
 by glycan structure (more specific)</p></li>
 <li><p>Otherwise, aggregation is done by <code>glycan_composition</code></p></li>
 <li><p>Expression values are aggregated within each glycan group using the

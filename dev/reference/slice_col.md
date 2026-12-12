@@ -1,8 +1,6 @@
 # Slice sample or variable information
 
-Slice the sample or variable information of an
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-or `SummarizedExperiment`.
+Slice the sample or variable information of a `SummarizedExperiment`.
 
 These functions provide row-wise slicing operations similar to dplyr's
 slice functions. They select rows by position or based on values in
@@ -55,9 +53,7 @@ slice_min_row(exp, order_by, ..., n, prop, with_ties = TRUE, na_rm = FALSE)
 
 - exp:
 
-  An
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  or `SummarizedExperiment` object.
+  A `SummarizedExperiment` object.
 
 - ...:
 
@@ -102,22 +98,16 @@ An object of the same class as `exp`.
 
 ## Identifier columns
 
-For an
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-object, `sample` is a physical column in `sample_info`, and `variable`
-is a physical column in `var_info`.
-
 For a `SummarizedExperiment`, sample and variable identifiers live in
 `colnames(exp)` and `rownames(exp)`, rather than in
 [`SummarizedExperiment::colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
 or
 [`SummarizedExperiment::rowData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html).
-Observation verbs expose `colnames(exp)` as a virtual `.sample` column,
-and variable verbs expose `rownames(exp)` as a virtual `.variable`
-column. These dot-prefixed names distinguish dimension identifiers from
-regular metadata columns. After the operation, the virtual column is
-removed and its values are written back to the corresponding dimension
-names.
+Column verbs expose `colnames(exp)` as a virtual `.sample` column, and
+row verbs expose `rownames(exp)` as a virtual `.variable` column. These
+dot-prefixed names distinguish dimension identifiers from regular
+metadata columns. After the operation, the virtual column is removed and
+its values are written back to the corresponding dimension names.
 
 Consequently, `sample` in `colData(exp)` and `variable` in
 `rowData(exp)` remain ordinary metadata columns. The names `.sample` and

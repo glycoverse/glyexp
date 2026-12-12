@@ -2,6 +2,24 @@
 
 ## glyexp (development version)
 
+### Breaking changes
+
+- `experiment()`, its accessors, conversion helpers and S3 methods have
+  been removed. Convert saved objects with glyexp 0.20.0 before
+  upgrading. See the “History of glyexp” vignette for the migration
+  steps. ([\#56](https://github.com/glycoverse/glyexp/issues/56))
+- Tidy verbs now require a `SummarizedExperiment`. Use `.sample` and
+  `.variable` for dimension names and
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  and
+  [`rowData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  for annotations.
+  ([\#56](https://github.com/glycoverse/glyexp/issues/56))
+- Use `GlycomicSE` or `GlycoproteomicSE` for glycan type metadata,
+  variable naming and identification summaries. Pseudo-glycome
+  aggregation requires a `GlycoproteomicSE`.
+  ([\#56](https://github.com/glycoverse/glyexp/issues/56))
+
 ## glyexp 0.20.0
 
 ### Breaking changes
@@ -170,8 +188,8 @@
   `arrange_*()`, `rename_*()`, `slice_*()`, and `*_join_*()`) now accept
   `SummarizedExperiment` objects, exposing dimension identifiers as
   virtual `.sample` and `.variable` columns while retaining existing
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  behavior. ([\#25](https://github.com/glycoverse/glyexp/issues/25))
+  `experiment()` behavior.
+  ([\#25](https://github.com/glycoverse/glyexp/issues/25))
 
 ### Minor improvements and bug fixes
 
@@ -179,10 +197,9 @@
   suffixes; the former `_obs()` and `_var()` names remain available with
   a soft-deprecation warning.
   ([\#29](https://github.com/glycoverse/glyexp/issues/29))
-- The legacy
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  container constructor, conversion helpers, accessors, metadata
-  helpers, dimension helpers, and S3 methods are now deprecated. Use
+- The legacy `experiment()` container constructor, conversion helpers,
+  accessors, metadata helpers, dimension helpers, and S3 methods are now
+  deprecated. Use
   [`GlycomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycomicSE.md)
   or
   [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycoproteomicSE.md)
@@ -213,8 +230,7 @@
 - [`as_pseudo_glycome()`](https://glycoverse.github.io/glyexp/dev/reference/as_pseudo_glycome.md)
   now accepts a `GlycoproteomicSE` object and returns a `GlycomicSE`
   object. ([\#19](https://github.com/glycoverse/glyexp/issues/19))
-- [`as_se()`](https://glycoverse.github.io/glyexp/dev/reference/as_se.md)
-  now uses `"abundance"` instead of `"counts"` as the default
+- `as_se()` now uses `"abundance"` instead of `"counts"` as the default
   `SummarizedExperiment` assay name.
   ([\#17](https://github.com/glycoverse/glyexp/issues/17))
 - `glycan_type` validation now accepts `"O"`, `"HMO"`, `"GSL"`, `"GAG"`,
@@ -230,19 +246,15 @@
 - The bundled `real_experiment` and `real_experiment2` datasets now use
   the current `glyrepr` structure representation.
   ([\#13](https://github.com/glycoverse/glyexp/issues/13))
-- [`from_se()`](https://glycoverse.github.io/glyexp/dev/reference/from_se.md)
-  now accepts `traitomics` and `traitproteomics` experiment types from
-  `SummarizedExperiment` metadata.
+- `from_se()` now accepts `traitomics` and `traitproteomics` experiment
+  types from `SummarizedExperiment` metadata.
   ([\#11](https://github.com/glycoverse/glyexp/issues/11))
-- [`from_se()`](https://glycoverse.github.io/glyexp/dev/reference/from_se.md)
-  now errors when `exp_type` or non-`others` `glycan_type` is missing
-  from both the function arguments and `SummarizedExperiment` metadata.
-  ([\#12](https://github.com/glycoverse/glyexp/issues/12))
-- [`from_se()`](https://glycoverse.github.io/glyexp/dev/reference/from_se.md)
-  now preserves all `SummarizedExperiment` metadata fields when
-  converting back to an
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  object. ([\#10](https://github.com/glycoverse/glyexp/issues/10))
+- `from_se()` now errors when `exp_type` or non-`others` `glycan_type`
+  is missing from both the function arguments and `SummarizedExperiment`
+  metadata. ([\#12](https://github.com/glycoverse/glyexp/issues/12))
+- `from_se()` now preserves all `SummarizedExperiment` metadata fields
+  when converting back to an `experiment()` object.
+  ([\#10](https://github.com/glycoverse/glyexp/issues/10))
 - `real_experiment` and `real_experiment2` now print their `glyrepr`
   columns correctly when loaded from the package.
   ([\#9](https://github.com/glycoverse/glyexp/issues/9))
@@ -269,9 +281,7 @@
 
 - Replace `%>%` with native pipe `|>` throughout the package. The
   `magrittr` package is no longer a dependency.
-- Add validation to
-  [`set_meta_data()`](https://glycoverse.github.io/glyexp/dev/reference/set_meta_data.md)
-  for `exp_type` changes.
+- Add validation to `set_meta_data()` for `exp_type` changes.
 
 ## glyexp 0.13.0
 
@@ -346,9 +356,7 @@
   coercion is performed as long as `check_col_types = TRUE`, even if
   `coerce_col_types = FALSE`. Now, type coercion is performed as long as
   `coerce_col_types = TRUE`.
-- Update message of
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  for type coercion and checking.
+- Update message of `experiment()` for type coercion and checking.
 - Optimize the performance of
   [`merge()`](https://rdrr.io/r/base/merge.html).
 - Join functions now don’t throw an error when no samples or variables
@@ -414,9 +422,7 @@
 
 ### Minor improvements and fixes
 
-- `glycan_type` argument of
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  and
+- `glycan_type` argument of `experiment()` and
   [`set_glycan_type()`](https://glycoverse.github.io/glyexp/dev/reference/set_glycan_type.md)
   now accepts more values, including “N”, “O-GalNAc”, “O-GlcNAc”,
   “O-Man”, “O-Fuc”, “O-Glc”, and NULL.
@@ -429,52 +435,43 @@
 
 ## glyexp 0.10.0
 
-This version is a big update for
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md).
-We have made this function more flexible, robust, and user-friendly. The
-breaking changes we introduced in this version have a broad impact on
-many glycoverse packages. So we recommend to update all packages to the
-latest versions.
+This version is a big update for `experiment()`. We have made this
+function more flexible, robust, and user-friendly. The breaking changes
+we introduced in this version have a broad impact on many glycoverse
+packages. So we recommend to update all packages to the latest versions.
 
 ### Breaking Changes
 
-- [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  now checks whether certain columns are present in `var_info`. For
-  “glycomics” experiments, `glycan_composition` is required. For
-  “glycoproteomics” experiments, `protein`, `protein_site`, and
-  `glycan_composition` are required. If any required column is missing,
-  an error will be raised.
+- `experiment()` now checks whether certain columns are present in
+  `var_info`. For “glycomics” experiments, `glycan_composition` is
+  required. For “glycoproteomics” experiments, `protein`,
+  `protein_site`, and `glycan_composition` are required. If any required
+  column is missing, an error will be raised.
 
 ### New Features
 
-- [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  now intelligently coerce common column types to improve user
-  experience. For example, it will convert `character` to `factor` for
-  the “group” column in `sample_info`. This behavior can be controlled
-  by the `coerce_col_types` argument.
-- [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  now checks the column types for some important columns, such as
-  `protein`, `protein_site`, `glycan_composition`, etc. The checking is
-  performed after column coercion (if `coerce_col_types` is `TRUE`), and
-  only a message is printed if some column type conventions are
-  violated. This behavior can be controlled by the `check_col_types`
+- `experiment()` now intelligently coerce common column types to improve
+  user experience. For example, it will convert `character` to `factor`
+  for the “group” column in `sample_info`. This behavior can be
+  controlled by the `coerce_col_types` argument.
+- `experiment()` now checks the column types for some important columns,
+  such as `protein`, `protein_site`, `glycan_composition`, etc. The
+  checking is performed after column coercion (if `coerce_col_types` is
+  `TRUE`), and only a message is printed if some column type conventions
+  are violated. This behavior can be controlled by the `check_col_types`
   argument.
 - Add a new type of experiment: “others”. This type is for other omics
   experiments that are not glycoproteomics or glycomics. In this case,
   `glycan_type` can be `NULL`. Also, type coercion and checking are
   skipped for this type.
-- Now the minimum required input for
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  is only an expression matrix. If not provided, `sample_info` and
-  `var_info` will be automatically generated based on the column and row
-  names of the expression matrix. `exp_type` will be set to “others” and
+- Now the minimum required input for `experiment()` is only an
+  expression matrix. If not provided, `sample_info` and `var_info` will
+  be automatically generated based on the column and row names of the
+  expression matrix. `exp_type` will be set to “others” and
   `glycan_type` will be set to `NULL`. This gives users more flexibility
-  to create
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  objects.
+  to create `experiment()` objects.
 - “traitomics” and “traitproteomics” are valid values for `exp_type` of
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  now.
+  `experiment()` now.
 
 ### Minor Improvements and Bug Fixes
 
@@ -482,49 +479,34 @@ latest versions.
 - `real_experiment` and `real_experiment2` now have factors for the
   “group” column in `sample_info`.
 - Update the “Creating Experiments” vignette to reflect the new changes.
-- [`set_meta_data()`](https://glycoverse.github.io/glyexp/dev/reference/set_meta_data.md),
-  [`set_exp_type()`](https://glycoverse.github.io/glyexp/dev/reference/set_meta_data.md),
-  and
+- `set_meta_data()`, `set_exp_type()`, and
   [`set_glycan_type()`](https://glycoverse.github.io/glyexp/dev/reference/set_glycan_type.md)
   now check the meta data.
-- [`get_meta_data()`](https://glycoverse.github.io/glyexp/dev/reference/get_meta_data.md)
-  now returns all meta data fields if `x` is `NULL`.
+- `get_meta_data()` now returns all meta data fields if `x` is `NULL`.
 
 ## glyexp 0.9.2
 
 ### Minor improvements and bug fixes
 
-- Printing the
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  object now includes the experiment type in the title.
+- Printing the `experiment()` object now includes the experiment type in
+  the title.
 - Add a vignette to explain four experiment types.
-- Add a vignette of creating an
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  object from scratch.
+- Add a vignette of creating an `experiment()` object from scratch.
 
 ## glyexp 0.9.1
 
 ### Minor improvements and bug fixes
 
 - Import `:=` from `rlang` to fix “could not find function”%\|\|%“” bug
-  in
-  [`as_se()`](https://glycoverse.github.io/glyexp/dev/reference/as_se.md)
-  and
-  [`from_se()`](https://glycoverse.github.io/glyexp/dev/reference/from_se.md)
-  in some systems.
+  in `as_se()` and `from_se()` in some systems.
 
 ## glyexp 0.9.0
 
 ### New features
 
 - Add `real_experiment2`, a glycomics example experiment.
-- Add
-  [`from_se()`](https://glycoverse.github.io/glyexp/dev/reference/from_se.md)
-  and
-  [`as_se()`](https://glycoverse.github.io/glyexp/dev/reference/as_se.md)
-  to convert
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  to and from `SummarizedExperiment()` objects.
+- Add `from_se()` and `as_se()` to convert `experiment()` to and from
+  `SummarizedExperiment()` objects.
 - Add [`split()`](https://rdrr.io/r/base/split.html) to split an
   experiment into a list of experiments.
 
@@ -561,8 +543,7 @@ latest versions.
   and
   [`anti_join_var()`](https://glycoverse.github.io/glyexp/dev/reference/deprecated-dplyr-aliases.md).
   These functions are useful for adding new information to
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  from tibbles.
+  `experiment()` from tibbles.
 - Add a `real_experiment` data object. This is derived from a real-world
   N-glycoproteome dataset.
 
@@ -570,11 +551,8 @@ latest versions.
 
 - Fix warnings in [`merge()`](https://rdrr.io/r/base/merge.html).
 - Column types in `sample_info` and `var_info` are now displayed in the
-  console when printing the
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  object.
-- [`set_exp_type()`](https://glycoverse.github.io/glyexp/dev/reference/set_meta_data.md)
-  and
+  console when printing the `experiment()` object.
+- `set_exp_type()` and
   [`set_glycan_type()`](https://glycoverse.github.io/glyexp/dev/reference/set_glycan_type.md)
   now validate the input values.
 
@@ -587,8 +565,7 @@ latest versions.
 
 ### Minor improvements
 
-- Update the documentation of
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md).
+- Update the documentation of `experiment()`.
 
 ## glyexp 0.6.0
 

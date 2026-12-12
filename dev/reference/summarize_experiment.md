@@ -2,9 +2,8 @@
 
 This function summarizes the number of glycan compositions, glycan
 structures, glycopeptides, peptides, glycoforms, glycoproteins, and
-glycosites in an
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md),
-[`GlycomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycomicSE.md),
+glycosites in a
+[`GlycomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycomicSE.md)
 or
 [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycoproteomicSE.md).
 
@@ -18,9 +17,8 @@ summarize_experiment(x, count_struct = NULL)
 
 - x:
 
-  An
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md),
-  [`GlycomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycomicSE.md),
+  A
+  [`GlycomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycomicSE.md)
   or
   [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/dev/reference/GlycoproteomicSE.md)
   object.
@@ -31,8 +29,8 @@ summarize_experiment(x, count_struct = NULL)
   of glycan structures or glycopeptides. If `TRUE`, glycopeptides or
   glycoforms bearing different glycan structures with the same glycan
   composition are counted as different ones. If not provided (NULL),
-  defaults to `TRUE` if `glycan_structure` column exists in the variable
-  information tibble, otherwise `FALSE`.
+  defaults to `TRUE` if `glycan_structure` column exists in
+  `rowData(x)`, otherwise `FALSE`.
 
 ## Value
 
@@ -65,9 +63,9 @@ average number of glycan compositions detected per sample.
 For SE objects, variable-axis IDs are represented internally as
 `.variable`. Ordinary `variable` and `sample` annotations are not used
 as identifiers. A `.variable` annotation is reserved and must be renamed
-before summarizing. Legacy experiment identifiers are unchanged.
+before summarizing.
 
-The following columns are required in the variable information tibble:
+The following columns are required in `rowData(x)`:
 
 - `composition`: `glycan_composition`
 

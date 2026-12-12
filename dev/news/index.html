@@ -21,6 +21,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/create-exp.html">Creating Experiments</a></li>
     <li><a class="dropdown-item" href="../articles/dplyr-style-functions.html">dplyr-Style Functions</a></li>
+    <li><a class="dropdown-item" href="../articles/history-of-glyexp.html">History of glyexp</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -39,6 +40,13 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="glyexp-development-version">glyexp (development version)<a class="anchor" aria-label="anchor" href="#glyexp-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>
+<code>experiment()</code>, its accessors, conversion helpers and S3 methods have been removed. Convert saved objects with glyexp 0.20.0 before upgrading. See the “History of glyexp” vignette for the migration steps. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
+<li>Tidy verbs now require a <code>SummarizedExperiment</code>. Use <code>.sample</code> and <code>.variable</code> for dimension names and <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData()</a></code> and <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData()</a></code> for annotations. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
+<li>Use <code>GlycomicSE</code> or <code>GlycoproteomicSE</code> for glycan type metadata, variable naming and identification summaries. Pseudo-glycome aggregation requires a <code>GlycoproteomicSE</code>. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.20.0" id="glyexp-0200">glyexp 0.20.0<a class="anchor" aria-label="anchor" href="#glyexp-0200"></a></h2>
@@ -120,12 +128,12 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-16-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-16-0"></a></h3>
-<ul><li>Tidy manipulation verbs (<code>filter_*()</code>, <code>mutate_*()</code>, <code>select_*()</code>, <code>arrange_*()</code>, <code>rename_*()</code>, <code>slice_*()</code>, and <code>*_join_*()</code>) now accept <code>SummarizedExperiment</code> objects, exposing dimension identifiers as virtual <code>.sample</code> and <code>.variable</code> columns while retaining existing <code><a href="../reference/experiment.html">experiment()</a></code> behavior. (<a href="https://github.com/glycoverse/glyexp/issues/25" class="external-link">#25</a>)</li>
+<ul><li>Tidy manipulation verbs (<code>filter_*()</code>, <code>mutate_*()</code>, <code>select_*()</code>, <code>arrange_*()</code>, <code>rename_*()</code>, <code>slice_*()</code>, and <code>*_join_*()</code>) now accept <code>SummarizedExperiment</code> objects, exposing dimension identifiers as virtual <code>.sample</code> and <code>.variable</code> columns while retaining existing <code>experiment()</code> behavior. (<a href="https://github.com/glycoverse/glyexp/issues/25" class="external-link">#25</a>)</li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-0-16-0">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-16-0"></a></h3>
 <ul><li>Dplyr-style manipulation helpers now use <code>_col()</code> and <code>_row()</code> suffixes; the former <code>_obs()</code> and <code>_var()</code> names remain available with a soft-deprecation warning. (<a href="https://github.com/glycoverse/glyexp/issues/29" class="external-link">#29</a>)</li>
-<li>The legacy <code><a href="../reference/experiment.html">experiment()</a></code> container constructor, conversion helpers, accessors, metadata helpers, dimension helpers, and S3 methods are now deprecated. Use <code><a href="../reference/GlycomicSE.html">GlycomicSE()</a></code> or <code><a href="../reference/GlycoproteomicSE.html">GlycoproteomicSE()</a></code> as the default data container. The dplyr-style manipulation functions remain available. (<a href="https://github.com/glycoverse/glyexp/issues/26" class="external-link">#26</a>)</li>
+<li>The legacy <code>experiment()</code> container constructor, conversion helpers, accessors, metadata helpers, dimension helpers, and S3 methods are now deprecated. Use <code><a href="../reference/GlycomicSE.html">GlycomicSE()</a></code> or <code><a href="../reference/GlycoproteomicSE.html">GlycoproteomicSE()</a></code> as the default data container. The dplyr-style manipulation functions remain available. (<a href="https://github.com/glycoverse/glyexp/issues/26" class="external-link">#26</a>)</li>
 <li>
 <code><a href="../reference/filter_col.html">filter_col()</a></code> and <code><a href="../reference/filter_col.html">filter_row()</a></code> now preserve unused factor levels by default; set <code>.drop_levels = TRUE</code> to drop them. (<a href="https://github.com/glycoverse/glyexp/issues/30" class="external-link">#30</a>)</li>
 <li>
@@ -143,7 +151,7 @@
 <ul><li>
 <code><a href="../reference/as_pseudo_glycome.html">as_pseudo_glycome()</a></code> now accepts a <code>GlycoproteomicSE</code> object and returns a <code>GlycomicSE</code> object. (<a href="https://github.com/glycoverse/glyexp/issues/19" class="external-link">#19</a>)</li>
 <li>
-<code><a href="../reference/as_se.html">as_se()</a></code> now uses <code>"abundance"</code> instead of <code>"counts"</code> as the default <code>SummarizedExperiment</code> assay name. (<a href="https://github.com/glycoverse/glyexp/issues/17" class="external-link">#17</a>)</li>
+<code>as_se()</code> now uses <code>"abundance"</code> instead of <code>"counts"</code> as the default <code>SummarizedExperiment</code> assay name. (<a href="https://github.com/glycoverse/glyexp/issues/17" class="external-link">#17</a>)</li>
 <li>
 <code>glycan_type</code> validation now accepts <code>"O"</code>, <code>"HMO"</code>, <code>"GSL"</code>, <code>"GAG"</code>, and <code>"GPI"</code>. (<a href="https://github.com/glycoverse/glyexp/issues/20" class="external-link">#20</a>)</li>
 <li>
@@ -156,11 +164,11 @@
 <h3 id="minor-improvements-and-bug-fixes-0-14-2">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-14-2"></a></h3>
 <ul><li>The bundled <code>real_experiment</code> and <code>real_experiment2</code> datasets now use the current <code>glyrepr</code> structure representation. (<a href="https://github.com/glycoverse/glyexp/issues/13" class="external-link">#13</a>)</li>
 <li>
-<code><a href="../reference/from_se.html">from_se()</a></code> now accepts <code>traitomics</code> and <code>traitproteomics</code> experiment types from <code>SummarizedExperiment</code> metadata. (<a href="https://github.com/glycoverse/glyexp/issues/11" class="external-link">#11</a>)</li>
+<code>from_se()</code> now accepts <code>traitomics</code> and <code>traitproteomics</code> experiment types from <code>SummarizedExperiment</code> metadata. (<a href="https://github.com/glycoverse/glyexp/issues/11" class="external-link">#11</a>)</li>
 <li>
-<code><a href="../reference/from_se.html">from_se()</a></code> now errors when <code>exp_type</code> or non-<code>others</code> <code>glycan_type</code> is missing from both the function arguments and <code>SummarizedExperiment</code> metadata. (<a href="https://github.com/glycoverse/glyexp/issues/12" class="external-link">#12</a>)</li>
+<code>from_se()</code> now errors when <code>exp_type</code> or non-<code>others</code> <code>glycan_type</code> is missing from both the function arguments and <code>SummarizedExperiment</code> metadata. (<a href="https://github.com/glycoverse/glyexp/issues/12" class="external-link">#12</a>)</li>
 <li>
-<code><a href="../reference/from_se.html">from_se()</a></code> now preserves all <code>SummarizedExperiment</code> metadata fields when converting back to an <code><a href="../reference/experiment.html">experiment()</a></code> object. (<a href="https://github.com/glycoverse/glyexp/issues/10" class="external-link">#10</a>)</li>
+<code>from_se()</code> now preserves all <code>SummarizedExperiment</code> metadata fields when converting back to an <code>experiment()</code> object. (<a href="https://github.com/glycoverse/glyexp/issues/10" class="external-link">#10</a>)</li>
 <li>
 <code>real_experiment</code> and <code>real_experiment2</code> now print their <code>glyrepr</code> columns correctly when loaded from the package. (<a href="https://github.com/glycoverse/glyexp/issues/9" class="external-link">#9</a>)</li>
 </ul></div>
@@ -182,7 +190,7 @@
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-0-14-0">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-14-0"></a></h3>
 <ul><li>Replace <code>%&gt;%</code> with native pipe <code>|&gt;</code> throughout the package. The <code>magrittr</code> package is no longer a dependency.</li>
-<li>Add validation to <code><a href="../reference/set_meta_data.html">set_meta_data()</a></code> for <code>exp_type</code> changes.</li>
+<li>Add validation to <code>set_meta_data()</code> for <code>exp_type</code> changes.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -248,7 +256,7 @@
 <ul><li>
 <code><a href="../reference/deprecated-dplyr-aliases.html">filter_obs()</a></code> and <code><a href="../reference/deprecated-dplyr-aliases.html">filter_var()</a></code> now drop unused levels for columns used for filtering. For example, <code>filter_obs(exp, group %in% c("A", "B"))</code> will drop all other levels from the <code>group</code> column in <code>sample_info</code>, keeping only “A” and “B”. This behavior makes downstream analysis easier.</li>
 <li>Fix a logic error in experiment type coercion. Previously, type coercion is performed as long as <code>check_col_types = TRUE</code>, even if <code>coerce_col_types = FALSE</code>. Now, type coercion is performed as long as <code>coerce_col_types = TRUE</code>.</li>
-<li>Update message of <code><a href="../reference/experiment.html">experiment()</a></code> for type coercion and checking.</li>
+<li>Update message of <code>experiment()</code> for type coercion and checking.</li>
 <li>Optimize the performance of <code><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge()</a></code>.</li>
 <li>Join functions now don’t throw an error when no samples or variables are left after joining. Instead, they return an empty experiment. This change is to align with the behavior of <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">dplyr::join()</a></code>, which also returns an empty tibble when no rows are left after joining.</li>
 <li>Update documentation of <code><a href="../reference/deprecated-dplyr-aliases.html">select_obs()</a></code> and <code><a href="../reference/deprecated-dplyr-aliases.html">select_var()</a></code> to explain that the <code>sample</code> or <code>variable</code> column will always be kept.</li>
@@ -294,7 +302,7 @@
 <div class="section level3">
 <h3 id="minor-improvements-and-fixes-0-10-2">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-0-10-2"></a></h3>
 <ul><li>
-<code>glycan_type</code> argument of <code><a href="../reference/experiment.html">experiment()</a></code> and <code><a href="../reference/set_glycan_type.html">set_glycan_type()</a></code> now accepts more values, including “N”, “O-GalNAc”, “O-GlcNAc”, “O-Man”, “O-Fuc”, “O-Glc”, and NULL.</li>
+<code>glycan_type</code> argument of <code>experiment()</code> and <code><a href="../reference/set_glycan_type.html">set_glycan_type()</a></code> now accepts more values, including “N”, “O-GalNAc”, “O-GlcNAc”, “O-Man”, “O-Fuc”, “O-Glc”, and NULL.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -306,21 +314,21 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.0" id="glyexp-0100">glyexp 0.10.0<a class="anchor" aria-label="anchor" href="#glyexp-0100"></a></h2>
-<p>This version is a big update for <code><a href="../reference/experiment.html">experiment()</a></code>. We have made this function more flexible, robust, and user-friendly. The breaking changes we introduced in this version have a broad impact on many glycoverse packages. So we recommend to update all packages to the latest versions.</p>
+<p>This version is a big update for <code>experiment()</code>. We have made this function more flexible, robust, and user-friendly. The breaking changes we introduced in this version have a broad impact on many glycoverse packages. So we recommend to update all packages to the latest versions.</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-10-0">Breaking Changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-10-0"></a></h3>
 <ul><li>
-<code><a href="../reference/experiment.html">experiment()</a></code> now checks whether certain columns are present in <code>var_info</code>. For “glycomics” experiments, <code>glycan_composition</code> is required. For “glycoproteomics” experiments, <code>protein</code>, <code>protein_site</code>, and <code>glycan_composition</code> are required. If any required column is missing, an error will be raised.</li>
+<code>experiment()</code> now checks whether certain columns are present in <code>var_info</code>. For “glycomics” experiments, <code>glycan_composition</code> is required. For “glycoproteomics” experiments, <code>protein</code>, <code>protein_site</code>, and <code>glycan_composition</code> are required. If any required column is missing, an error will be raised.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-10-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-0-10-0"></a></h3>
 <ul><li>
-<code><a href="../reference/experiment.html">experiment()</a></code> now intelligently coerce common column types to improve user experience. For example, it will convert <code>character</code> to <code>factor</code> for the “group” column in <code>sample_info</code>. This behavior can be controlled by the <code>coerce_col_types</code> argument.</li>
+<code>experiment()</code> now intelligently coerce common column types to improve user experience. For example, it will convert <code>character</code> to <code>factor</code> for the “group” column in <code>sample_info</code>. This behavior can be controlled by the <code>coerce_col_types</code> argument.</li>
 <li>
-<code><a href="../reference/experiment.html">experiment()</a></code> now checks the column types for some important columns, such as <code>protein</code>, <code>protein_site</code>, <code>glycan_composition</code>, etc. The checking is performed after column coercion (if <code>coerce_col_types</code> is <code>TRUE</code>), and only a message is printed if some column type conventions are violated. This behavior can be controlled by the <code>check_col_types</code> argument.</li>
+<code>experiment()</code> now checks the column types for some important columns, such as <code>protein</code>, <code>protein_site</code>, <code>glycan_composition</code>, etc. The checking is performed after column coercion (if <code>coerce_col_types</code> is <code>TRUE</code>), and only a message is printed if some column type conventions are violated. This behavior can be controlled by the <code>check_col_types</code> argument.</li>
 <li>Add a new type of experiment: “others”. This type is for other omics experiments that are not glycoproteomics or glycomics. In this case, <code>glycan_type</code> can be <code>NULL</code>. Also, type coercion and checking are skipped for this type.</li>
-<li>Now the minimum required input for <code><a href="../reference/experiment.html">experiment()</a></code> is only an expression matrix. If not provided, <code>sample_info</code> and <code>var_info</code> will be automatically generated based on the column and row names of the expression matrix. <code>exp_type</code> will be set to “others” and <code>glycan_type</code> will be set to <code>NULL</code>. This gives users more flexibility to create <code><a href="../reference/experiment.html">experiment()</a></code> objects.</li>
-<li>“traitomics” and “traitproteomics” are valid values for <code>exp_type</code> of <code><a href="../reference/experiment.html">experiment()</a></code> now.</li>
+<li>Now the minimum required input for <code>experiment()</code> is only an expression matrix. If not provided, <code>sample_info</code> and <code>var_info</code> will be automatically generated based on the column and row names of the expression matrix. <code>exp_type</code> will be set to “others” and <code>glycan_type</code> will be set to <code>NULL</code>. This gives users more flexibility to create <code>experiment()</code> objects.</li>
+<li>“traitomics” and “traitproteomics” are valid values for <code>exp_type</code> of <code>experiment()</code> now.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-0-10-0">Minor Improvements and Bug Fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-10-0"></a></h3>
@@ -330,25 +338,25 @@
 <code>real_experiment</code> and <code>real_experiment2</code> now have factors for the “group” column in <code>sample_info</code>.</li>
 <li>Update the “Creating Experiments” vignette to reflect the new changes.</li>
 <li>
-<code><a href="../reference/set_meta_data.html">set_meta_data()</a></code>, <code><a href="../reference/set_meta_data.html">set_exp_type()</a></code>, and <code><a href="../reference/set_glycan_type.html">set_glycan_type()</a></code> now check the meta data.</li>
+<code>set_meta_data()</code>, <code>set_exp_type()</code>, and <code><a href="../reference/set_glycan_type.html">set_glycan_type()</a></code> now check the meta data.</li>
 <li>
-<code><a href="../reference/get_meta_data.html">get_meta_data()</a></code> now returns all meta data fields if <code>x</code> is <code>NULL</code>.</li>
+<code>get_meta_data()</code> now returns all meta data fields if <code>x</code> is <code>NULL</code>.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.2" id="glyexp-092">glyexp 0.9.2<a class="anchor" aria-label="anchor" href="#glyexp-092"></a></h2>
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-0-9-2">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-9-2"></a></h3>
-<ul><li>Printing the <code><a href="../reference/experiment.html">experiment()</a></code> object now includes the experiment type in the title.</li>
+<ul><li>Printing the <code>experiment()</code> object now includes the experiment type in the title.</li>
 <li>Add a vignette to explain four experiment types.</li>
-<li>Add a vignette of creating an <code><a href="../reference/experiment.html">experiment()</a></code> object from scratch.</li>
+<li>Add a vignette of creating an <code>experiment()</code> object from scratch.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.1" id="glyexp-091">glyexp 0.9.1<a class="anchor" aria-label="anchor" href="#glyexp-091"></a></h2>
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-0-9-1">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-9-1"></a></h3>
-<ul><li>Import <code>:=</code> from <code>rlang</code> to fix “could not find function”%||%“” bug in <code><a href="../reference/as_se.html">as_se()</a></code> and <code><a href="../reference/from_se.html">from_se()</a></code> in some systems.</li>
+<ul><li>Import <code>:=</code> from <code>rlang</code> to fix “could not find function”%||%“” bug in <code>as_se()</code> and <code>from_se()</code> in some systems.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -356,7 +364,7 @@
 <div class="section level3">
 <h3 id="new-features-0-9-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-9-0"></a></h3>
 <ul><li>Add <code>real_experiment2</code>, a glycomics example experiment.</li>
-<li>Add <code><a href="../reference/from_se.html">from_se()</a></code> and <code><a href="../reference/as_se.html">as_se()</a></code> to convert <code><a href="../reference/experiment.html">experiment()</a></code> to and from <code>SummarizedExperiment()</code> objects.</li>
+<li>Add <code>from_se()</code> and <code>as_se()</code> to convert <code>experiment()</code> to and from <code>SummarizedExperiment()</code> objects.</li>
 <li>Add <code><a href="https://rdrr.io/r/base/split.html" class="external-link">split()</a></code> to split an experiment into a list of experiments.</li>
 </ul></div>
 <div class="section level3">
@@ -376,15 +384,15 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-8-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-8-0"></a></h3>
-<ul><li>Add <code><a href="../reference/deprecated-dplyr-aliases.html">left_join_obs()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">left_join_var()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">inner_join_obs()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">inner_join_var()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">semi_join_obs()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">semi_join_var()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">anti_join_obs()</a></code>, and <code><a href="../reference/deprecated-dplyr-aliases.html">anti_join_var()</a></code>. These functions are useful for adding new information to <code><a href="../reference/experiment.html">experiment()</a></code> from tibbles.</li>
+<ul><li>Add <code><a href="../reference/deprecated-dplyr-aliases.html">left_join_obs()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">left_join_var()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">inner_join_obs()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">inner_join_var()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">semi_join_obs()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">semi_join_var()</a></code>, <code><a href="../reference/deprecated-dplyr-aliases.html">anti_join_obs()</a></code>, and <code><a href="../reference/deprecated-dplyr-aliases.html">anti_join_var()</a></code>. These functions are useful for adding new information to <code>experiment()</code> from tibbles.</li>
 <li>Add a <code>real_experiment</code> data object. This is derived from a real-world N-glycoproteome dataset.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-0-8-0">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-0-8-0"></a></h3>
 <ul><li>Fix warnings in <code><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge()</a></code>.</li>
-<li>Column types in <code>sample_info</code> and <code>var_info</code> are now displayed in the console when printing the <code><a href="../reference/experiment.html">experiment()</a></code> object.</li>
+<li>Column types in <code>sample_info</code> and <code>var_info</code> are now displayed in the console when printing the <code>experiment()</code> object.</li>
 <li>
-<code><a href="../reference/set_meta_data.html">set_exp_type()</a></code> and <code><a href="../reference/set_glycan_type.html">set_glycan_type()</a></code> now validate the input values.</li>
+<code>set_exp_type()</code> and <code><a href="../reference/set_glycan_type.html">set_glycan_type()</a></code> now validate the input values.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -395,7 +403,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-0-7-0">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-0-7-0"></a></h3>
-<ul><li>Update the documentation of <code><a href="../reference/experiment.html">experiment()</a></code>.</li>
+<ul><li>Update the documentation of <code>experiment()</code>.</li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -36,6 +36,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/create-exp.html">Creating Experiments</a></li>
     <li><a class="dropdown-item" href="../articles/dplyr-style-functions.html">dplyr-Style Functions</a></li>
+    <li><a class="dropdown-item" href="../articles/history-of-glyexp.html">History of glyexp</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -85,6 +86,8 @@ container that keeps all three data types organized and interconnected.
 <code>glyexp</code> provides two subclasses of
 <code>SummarizedExperiment</code>: <code>GlycomicSE</code> for glycomics
 data, and <code>GlycoproteomicSE</code> for glycoproteomics data.</p>
+<p>For the migration timeline and instructions for opening older files,
+see <a href="history-of-glyexp.html">History of glyexp</a>.</p>
 <div class="section level2">
 <h2 id="for-those-familiar-with-summarizedexperiment">For those familiar with SummarizedExperiment<a class="anchor" aria-label="anchor" href="#for-those-familiar-with-summarizedexperiment"></a>
 </h2>
@@ -207,7 +210,7 @@ experimental conditions for each sample.</p>
 <h3 id="rownames-and-colnames">Rownames and colnames<a class="anchor" aria-label="anchor" href="#rownames-and-colnames"></a>
 </h3>
 <p>Row names in <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData()</a></code> and <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData()</a></code> match
-the row and column names in the assay, repectively.</p>
+the row and column names in the assay, respectively.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData</a></span><span class="op">(</span><span class="va">exp</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">assay</a></span><span class="op">(</span><span class="va">exp</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
@@ -241,7 +244,7 @@ metadata</li>
 <strong><code>_row()</code></strong> functions: work on your
 variable annotations</li>
 </ul>
-<p>Here’s an example of filtering for group “A” samples:</p>
+<p>Select samples in group “H”.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">subset_exp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/filter_col.html">filter_col</a></span><span class="op">(</span><span class="va">exp</span>, <span class="va">group</span> <span class="op">==</span> <span class="st">"H"</span><span class="op">)</span></span></code></pre></div>
 <p>Let’s check what happened to our sample info:</p>
@@ -265,12 +268,14 @@ variable annotations</li>
 <p>The expression matrix is automatically filtered to match!</p>
 <p>This is <code><a href="../reference/filter_col.html">filter_col()</a></code>: it filters the sample information
 and automatically updates the expression matrix to match.</p>
-<p>Variable filtering works the same way:</p>
+<p>Use <code><a href="../reference/filter_col.html">filter_row()</a></code> to select variables by their row
+annotations.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">exp</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/filter_col.html">filter_col</a></span><span class="op">(</span><span class="va">group</span> <span class="op">==</span> <span class="st">"H"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">first_protein</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData</a></span><span class="op">(</span><span class="va">exp</span><span class="op">)</span><span class="op">$</span><span class="va">protein</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">exp</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/filter_col.html">filter_row</a></span><span class="op">(</span><span class="va">protein</span> <span class="op">==</span> <span class="va">first_protein</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">GlycoproteomicSE</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Abundance assay: <span style="color: #0000BB;">3</span> samples, <span style="color: #0000BB;">4262</span> variables</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Abundance assay: <span style="color: #0000BB;">12</span> samples, <span style="color: #0000BB;">4</span> variables</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Glycan type: N</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Row data fields: <span style="color: #00BB00;">peptide</span> <span style="color: #0000BB;">&lt;chr&gt;</span>, <span style="color: #00BB00;">peptide_site</span> <span style="color: #0000BB;">&lt;int&gt;</span>, <span style="color: #00BB00;">protein</span> <span style="color: #0000BB;">&lt;chr&gt;</span>, <span style="color: #00BB00;">protein_site</span> <span style="color: #0000BB;">&lt;int&gt;</span>, <span style="color: #00BB00;">gene</span> <span style="color: #0000BB;">&lt;chr&gt;</span>, <span style="color: #00BB00;">glycan_composition</span> <span style="color: #0000BB;">&lt;comp&gt;</span>, <span style="color: #00BB00;">glycan_structure</span> <span style="color: #0000BB;">&lt;struct&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Column data fields: <span style="color: #00BB00;">group</span> <span style="color: #0000BB;">&lt;fct&gt;</span></span></span>

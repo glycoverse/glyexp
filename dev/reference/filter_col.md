@@ -1,8 +1,7 @@
 # Filter samples or variables of an experiment
 
-Getting a subset of an
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-or `SummarizedExperiment` by filtering samples or variables.
+Getting a subset of a `SummarizedExperiment` by filtering samples or
+variables.
 
 The same syntax as
 [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html)
@@ -24,9 +23,7 @@ filter_row(exp, ..., .drop_levels = FALSE)
 
 - exp:
 
-  An
-  [`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-  or `SummarizedExperiment` object.
+  A `SummarizedExperiment` object.
 
 - ...:
 
@@ -53,22 +50,16 @@ setting `.drop_levels` to `TRUE`.
 
 ## Identifier columns
 
-For an
-[`experiment()`](https://glycoverse.github.io/glyexp/dev/reference/experiment.md)
-object, `sample` is a physical column in `sample_info`, and `variable`
-is a physical column in `var_info`.
-
 For a `SummarizedExperiment`, sample and variable identifiers live in
 `colnames(exp)` and `rownames(exp)`, rather than in
 [`SummarizedExperiment::colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
 or
 [`SummarizedExperiment::rowData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html).
-Observation verbs expose `colnames(exp)` as a virtual `.sample` column,
-and variable verbs expose `rownames(exp)` as a virtual `.variable`
-column. These dot-prefixed names distinguish dimension identifiers from
-regular metadata columns. After the operation, the virtual column is
-removed and its values are written back to the corresponding dimension
-names.
+Column verbs expose `colnames(exp)` as a virtual `.sample` column, and
+row verbs expose `rownames(exp)` as a virtual `.variable` column. These
+dot-prefixed names distinguish dimension identifiers from regular
+metadata columns. After the operation, the virtual column is removed and
+its values are written back to the corresponding dimension names.
 
 Consequently, `sample` in `colData(exp)` and `variable` in
 `rowData(exp)` remain ordinary metadata columns. The names `.sample` and
