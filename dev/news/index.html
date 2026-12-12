@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">glyexp</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.20.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.21.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,10 +40,13 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="glyexp-development-version">glyexp (development version)<a class="anchor" aria-label="anchor" href="#glyexp-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.21.0" id="glyexp-0210">glyexp 0.21.0<a class="anchor" aria-label="anchor" href="#glyexp-0210"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-0-21-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-21-0"></a></h3>
 <ul><li>
-<code>experiment()</code>, its accessors, conversion helpers and S3 methods have been removed. Convert saved objects with glyexp 0.20.0 before upgrading. See the “History of glyexp” vignette for the migration steps. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
+<code>experiment()</code>, its accessors, conversion helpers and S3 methods have been removed. Convert saved objects with glyexp 0.20.0 before upgrading. See <a href="https://glycoverse.github.io/glyexp/articles/history-of-glyexp.html">History of glyexp</a> for the migration steps. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
 <li>Tidy verbs now require a <code>SummarizedExperiment</code>. Use <code>.sample</code> and <code>.variable</code> for dimension names and <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData()</a></code> and <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData()</a></code> for annotations. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
 <li>Use <code>GlycomicSE</code> or <code>GlycoproteomicSE</code> for glycan type metadata, variable naming and identification summaries. Pseudo-glycome aggregation requires a <code>GlycoproteomicSE</code>. (<a href="https://github.com/glycoverse/glyexp/issues/56" class="external-link">#56</a>)</li>
 </ul></div>

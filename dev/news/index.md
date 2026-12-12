@@ -2,12 +2,16 @@
 
 ## glyexp (development version)
 
+## glyexp 0.21.0
+
 ### Breaking changes
 
 - `experiment()`, its accessors, conversion helpers and S3 methods have
   been removed. Convert saved objects with glyexp 0.20.0 before
-  upgrading. See the “History of glyexp” vignette for the migration
-  steps. ([\#56](https://github.com/glycoverse/glyexp/issues/56))
+  upgrading. See [History of
+  glyexp](https://glycoverse.github.io/glyexp/articles/history-of-glyexp.html)
+  for the migration steps.
+  ([\#56](https://github.com/glycoverse/glyexp/issues/56))
 - Tidy verbs now require a `SummarizedExperiment`. Use `.sample` and
   `.variable` for dimension names and
   [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
