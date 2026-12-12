@@ -10,11 +10,15 @@ glycomics and glycoproteomics experiments:
 3.  **Experimental metadata (column data)** - the context of your
     samples (time points, treatments, experimental conditions)
 
-The `SummarizedExperiment` class in the `SummarizedExperiment` packag
+The `SummarizedExperiment` class in the `SummarizedExperiment` package
 serves as a structured container that keeps all three data types
 organized and interconnected. `glyexp` provides two subclasses of
 `SummarizedExperiment`: `GlycomicSE` for glycomics data, and
 `GlycoproteomicSE` for glycoproteomics data.
+
+For the migration timeline and instructions for opening older files, see
+[History of
+glyexp](https://glycoverse.github.io/glyexp/articles/history-of-glyexp.md).
 
 ## For those familiar with SummarizedExperiment
 
@@ -23,10 +27,15 @@ organized and interconnected. `glyexp` provides two subclasses of
 
 1.  `GlycomicSE` requires a `glycan_composition` column as a
     [`glyrepr::glycan_composition()`](https://glycoverse.github.io/glyrepr/reference/glycan_composition.html)
-    vector in the `rowData`.
-2.  `GlycoproteomicSE` requires `glycan_composition`, as well as
-    `protein` (character) and `protein_site` (integer) columns.
-3.  There can be only one assay.
+    vector in the `rowData`. `GlycoproteomicSE` requires
+    `glycan_composition`, as well as `protein` (character) and
+    `protein_site` (integer) columns in the `rowData`.
+2.  There can be only one assay.
+3.  Rownames and colnames must exist, with no NA, no ““, and no
+    duplications. The rownames of the `SE` object are the same as the
+    rownames of `rowData`, and the colnames same as the colnames of
+    `colData`. Besides, the rownames and colnames of the `SE` object are
+    guaranteed to be the same as the `assay`.
 
 That’s all. All your familiar operations provided by
 `SummarizedExperiment` and `tidySummarizedExperiment` can also be used
@@ -138,7 +147,7 @@ Row names in
 [`rowData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
 and
 [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
-match the row and column names in the assay, repectively.
+match the row and column names in the assay, respectively.
 
 ``` r
 
@@ -174,7 +183,7 @@ For every dplyr function, glyexp provides two specialized versions:
 - **`_col()`** functions: work on your sample metadata
 - **`_row()`** functions: work on your variable annotations
 
-Here’s an example of filtering for group “A” samples:
+Select samples in group “H”.
 
 ``` r
 
@@ -214,14 +223,17 @@ This is
 it filters the sample information and automatically updates the
 expression matrix to match.
 
-Variable filtering works the same way:
+Use
+[`filter_row()`](https://glycoverse.github.io/glyexp/reference/filter_col.md)
+to select variables by their row annotations.
 
 ``` r
 
-exp |> filter_col(group == "H")
+first_protein <- rowData(exp)$protein[1]
+exp |> filter_row(protein == first_protein)
 #> 
 #> ── GlycoproteomicSE ────────────────────────────────────────────────────────────
-#> ℹ Abundance assay: 3 samples, 4262 variables
+#> ℹ Abundance assay: 12 samples, 4 variables
 #> ℹ Glycan type: N
 #> ℹ Row data fields: peptide <chr>, peptide_site <int>, protein <chr>, protein_site <int>, gene <chr>, glycan_composition <comp>, glycan_structure <struct>
 #> ℹ Column data fields: group <fct>
@@ -260,10 +272,6 @@ history tracking. We appreciate its approach to reproducibility.
 While object-oriented programming has its merits, glyexp takes a
 functional programming approach. Your analysis code serves as the
 reproducibility record - clear, transparent, and familiar to R users.
-
-**Design Philosophy** glyexp uses functional programming because it
-aligns with how R users work. The design emphasizes clear, chainable
-functions.
 
 Thank you to all the developers who contributed to these foundational
 packages.

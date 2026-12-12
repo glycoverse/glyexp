@@ -3,18 +3,12 @@
 Converts meaningless variable IDs (like "GP1", "V1") into meaningful,
 human-readable IDs based on the experiment type and available columns.
 
-The format of the new IDs depends on the `exp_type` if `format` is not
-specified:
+The default format depends on the class of `exp`.
 
-- `glycomics`: `{glycan_composition}`, e.g., "Hex(5)HexNAc(2)"
+- `GlycomicSE` uses `{glycan_composition}`.
 
-- `glycoproteomics`: `{protein}-{protein_site}-{glycan_composition}`
-
-- `traitomics`: `{motif}` or `{trait}` depending on which column is
-  present
-
-- `traitproteomics`: `{protein}-{protein_site}-{motif}` or
-  `{protein}-{protein_site}-{trait}`
+- `GlycoproteomicSE` uses
+  `{protein}-{protein_site}-{glycan_composition}`.
 
 If duplicate IDs are generated (e.g., same composition with multiple
 PSMs), a unique integer suffix is appended using the `unique_suffix`
@@ -30,9 +24,8 @@ standardize_variable(exp, format = NULL, unique_suffix = "-{N}")
 
 - exp:
 
-  An
-  [`experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.md),
-  [`GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.md),
+  A
+  [`GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.md)
   or
   [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.md).
 
@@ -42,10 +35,9 @@ standardize_variable(exp, format = NULL, unique_suffix = "-{N}")
   `{column_name}` to insert annotation values. For SE objects,
   `{.variable}` refers to the variable-axis ID and `{variable}` refers
   to an ordinary `rowData` column, if present. A `.variable` annotation
-  is reserved and must be renamed before this operation. Legacy objects
-  continue to use `{variable}` for their IDs. For example,
+  is reserved and must be renamed before this operation. For example,
   `"{gene}-{glycan_composition}"` would produce "GENE1-Hex(5)". If
-  `NULL` (default), a sensible format is chosen based on `exp_type`.
+  `NULL` (default), the class determines the format.
 
 - unique_suffix:
 
@@ -62,51 +54,28 @@ preserved.
 ## Examples
 
 ``` r
-# Glycomics example
-expr_mat <- matrix(1:4, nrow = 2)
-rownames(expr_mat) <- c("V1", "V2")
-colnames(expr_mat) <- c("S1", "S2")
-sample_info <- tibble::tibble(sample = c("S1", "S2"))
-var_info <- tibble::tibble(
-  variable = c("V1", "V2"),
-  glycan_composition = glyrepr::glycan_composition(c(Hex = 5, HexNAc = 2))
-)
-exp <- experiment(expr_mat, sample_info, var_info,
-  exp_type = "glycomics", glycan_type = "N"
-)
-standardize_variable(exp)
+standardize_variable(real_experiment2[1:3, ])
 #> 
-#> ── Glycomics Experiment ────────────────────────────────────────────────────────
-#> ℹ Expression matrix: 2 samples, 2 variables
-#> ℹ Sample information fields: none
-#> ℹ Variable information fields: glycan_composition <comp>
-
-# Glycoproteomics example
-expr_mat <- matrix(1:4, nrow = 2)
-rownames(expr_mat) <- c("GP1", "GP2")
-colnames(expr_mat) <- c("S1", "S2")
-sample_info <- tibble::tibble(sample = c("S1", "S2"))
-var_info <- tibble::tibble(
-  variable = c("GP1", "GP2"),
-  protein = c("P12345", "P12345"),
-  protein_site = c(32L, 45L),
-  glycan_composition = glyrepr::glycan_composition(c(Hex = 5, HexNAc = 2))
-)
-exp <- experiment(expr_mat, sample_info, var_info,
-  exp_type = "glycoproteomics", glycan_type = "N"
-)
-standardize_variable(exp)
+#> ── GlycomicSE ──────────────────────────────────────────────────────────────────
+#> ℹ Abundance assay: 144 samples, 3 variables
+#> ℹ Glycan type: N
+#> ℹ Row data fields: glycan_composition <comp>, glycan_structure <struct>
+#> ℹ Column data fields: group <fct>
+#> ℹ Metadata fields: glycan_type <chr>, scale <chr>
+standardize_variable(real_experiment[1:3, ])
 #> 
-#> ── Glycoproteomics Experiment ──────────────────────────────────────────────────
-#> ℹ Expression matrix: 2 samples, 2 variables
-#> ℹ Sample information fields: none
-#> ℹ Variable information fields: protein <chr>, protein_site <int>, glycan_composition <comp>
-
-# Custom format example
-standardize_variable(exp, format = "{protein}-{glycan_composition}")
+#> ── GlycoproteomicSE ────────────────────────────────────────────────────────────
+#> ℹ Abundance assay: 12 samples, 3 variables
+#> ℹ Glycan type: N
+#> ℹ Row data fields: peptide <chr>, peptide_site <int>, protein <chr>, protein_site <int>, gene <chr>, glycan_composition <comp>, glycan_structure <struct>
+#> ℹ Column data fields: group <fct>
+#> ℹ Metadata fields: glycan_type <chr>, quant_method <chr>, scale <chr>
+standardize_variable(real_experiment[1:3, ], format = "{protein}-{glycan_composition}")
 #> 
-#> ── Glycoproteomics Experiment ──────────────────────────────────────────────────
-#> ℹ Expression matrix: 2 samples, 2 variables
-#> ℹ Sample information fields: none
-#> ℹ Variable information fields: protein <chr>, protein_site <int>, glycan_composition <comp>
+#> ── GlycoproteomicSE ────────────────────────────────────────────────────────────
+#> ℹ Abundance assay: 12 samples, 3 variables
+#> ℹ Glycan type: N
+#> ℹ Row data fields: peptide <chr>, peptide_site <int>, protein <chr>, protein_site <int>, gene <chr>, glycan_composition <comp>, glycan_structure <struct>
+#> ℹ Column data fields: group <fct>
+#> ℹ Metadata fields: glycan_type <chr>, quant_method <chr>, scale <chr>
 ```

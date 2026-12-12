@@ -1,9 +1,8 @@
 # Join data to sample or variable information
 
 These functions allow you to join additional data to the sample
-information or variable information of an
-[`experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.md)
-or `SummarizedExperiment`. They work similarly to
+information or variable information of a `SummarizedExperiment`. They
+work similarly to
 [`dplyr::left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html),
 [`dplyr::inner_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html),
 [`dplyr::semi_join()`](https://dplyr.tidyverse.org/reference/filter-joins.html),
@@ -47,13 +46,11 @@ anti_join_row(exp, y, by = NULL, ...)
 
 - exp:
 
-  An
-  [`experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.md)
-  or `SummarizedExperiment` object.
+  A `SummarizedExperiment` object.
 
 - y:
 
-  A data frame to join to `sample_info` or `var_info`.
+  A data frame to join to `colData(exp)` or `rowData(exp)`.
 
 - by:
 
@@ -75,22 +72,16 @@ information.
 
 ## Identifier columns
 
-For an
-[`experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.md)
-object, `sample` is a physical column in `sample_info`, and `variable`
-is a physical column in `var_info`.
-
 For a `SummarizedExperiment`, sample and variable identifiers live in
 `colnames(exp)` and `rownames(exp)`, rather than in
 [`SummarizedExperiment::colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
 or
 [`SummarizedExperiment::rowData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html).
-Observation verbs expose `colnames(exp)` as a virtual `.sample` column,
-and variable verbs expose `rownames(exp)` as a virtual `.variable`
-column. These dot-prefixed names distinguish dimension identifiers from
-regular metadata columns. After the operation, the virtual column is
-removed and its values are written back to the corresponding dimension
-names.
+Column verbs expose `colnames(exp)` as a virtual `.sample` column, and
+row verbs expose `rownames(exp)` as a virtual `.variable` column. These
+dot-prefixed names distinguish dimension identifiers from regular
+metadata columns. After the operation, the virtual column is removed and
+its values are written back to the corresponding dimension names.
 
 Consequently, `sample` in `colData(exp)` and `variable` in
 `rowData(exp)` remain ordinary metadata columns. The names `.sample` and

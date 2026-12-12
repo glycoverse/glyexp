@@ -17,9 +17,7 @@ set_glycan_type(exp, value)
   [`GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.md)
   or
   [`GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.md)
-  object. Legacy
-  [`experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.md)
-  objects are also supported with a deprecation warning.
+  object.
 
 - value:
 
