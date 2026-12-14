@@ -1,5 +1,7 @@
 # glyexp (development version)
 
+* The `real_experiment` documentation describes the 12 columns as runs on pooled serum rather than individual patients.
+
 # glyexp 0.21.0
 
 ## Breaking changes

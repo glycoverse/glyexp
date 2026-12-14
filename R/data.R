@@ -2,8 +2,11 @@
 #'
 #' A real glycoproteomics experiment object.
 #' This dataset is derived from the ProteomeXchange dataset PXD063749.
-#' It contains serum N-glycoproteome profiles from 12 patients with different liver conditions:
-#' healthy (H), hepatitis (M), cirrhosis (Y), and hepatocellular carcinoma (C).
+#' It contains 12 LC–MS/MS run-level measurements of pooled serum across four
+#' clinical groups: healthy (H), hepatitis (M), cirrhosis (Y), and hepatocellular
+#' carcinoma (C). The columns represent instrument runs, not individual patients.
+#' The dataset does not identify which runs came from independently prepared
+#' pools; do not treat the columns as independent biological replicates.
 #' Glycopeptide identification and annotation were performed using pGlyco3
 #' (https://github.com/pFindStudio/pGlyco3), and quantification was carried out with pGlycoQuant
 #' (https://github.com/Power-Quant/pGlycoQuant).
@@ -14,7 +17,7 @@
 #' early diagnosis. *Nature Communications*, 17, 1885.
 #' \doi{10.1038/s41467-026-68579-x}
 #'
-#' @format A [GlycoproteomicSE()] object with 4262 variables and 12 samples.
+#' @format A [GlycoproteomicSE()] object with 4262 variables and 12 run-level columns.
 #'
 #' ## Variable information:
 #' - `peptide`: peptide sequence
